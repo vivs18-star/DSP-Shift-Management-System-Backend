@@ -1,0 +1,197 @@
+<html>
+
+<body style='
+      margin: 0;
+      padding: 0;
+      font-family: Nunito, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fdf7f3;
+      color: #3d2a22;
+    '>
+  <table cellspacing='0' cellpadding='0' style='
+        border: 0px;
+        max-width: 738px;
+        width: 100%;
+        margin: 40px auto;
+        background: #ffffff;
+        border: 1px solid #ecdcd1;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(196, 92, 58, 0.06);
+      '>
+    <thead style='
+              background-image: linear-gradient(180deg, #e8784a 0%, #ff9966 100%);
+            '>
+      <tr>
+        <th style='border-radius: 12px 12px 0px 0px;'>
+          <div
+            style='width: 100%; margin: 0 auto; color: #ffffff; font-size: 20px; font-weight: 700; padding: 25px 0; text-align: center; letter-spacing: 0.5px;'>
+            {{#if isWeeklyReport}}
+              Security Report: Weekly Role Permissions Audit
+            {{else}}
+              Security Alert: Role Permissions Updated
+            {{/if}}
+          </div>
+        </th>
+      </tr>
+    </thead>
+    <tbody style='background: #ffffff;'>
+      <tr>
+        <td style='padding: 40px 35px;'>
+          <table style='width: 100%;'>
+            <tbody>
+              <tr>
+                <td style='
+                      font-size: 15px;
+                      color: #3d2a22;
+                      line-height: 26px;
+                      margin: 0;
+                    '>
+                  Hello <strong>{{name}}</strong>,<br /><br />
+                  {{#if isWeeklyReport}}
+                    This is your weekly security audit report summarizing all access permissions updates made for system roles between <strong>{{startDate}}</strong> and <strong>{{endDate}}</strong>. Please review the summary of changes below:
+                  {{else}}
+                    This is a secure automated notification to inform you that access permissions for system roles have been updated by an administrator. Please review the detailed changes below:
+                  {{/if}}
+                </td>
+              </tr>
+              <tr>
+                <td style='padding-top: 25px;'>
+                  {{#if hasChanges}}
+                  <p style="margin: 0 0 15px; font-size: 15px; font-weight: 700; color: #c45c3a;">
+                    Summary of Access Changes:
+                  </p>
+                  {{/if}}
+
+                  {{#if hasChanges}}
+                    {{#each roleChanges}}
+                    <div
+                      style="margin-bottom: 30px; border: 1px solid #ecdcd1; border-radius: 8px; padding: 20px; background-color: #fff4ee;">
+                      <h4
+                        style="margin: 0 0 16px; font-size: 16px; font-weight: 700; color: #c45c3a; border-bottom: 2px solid #c45c3a; padding-bottom: 6px;">
+                        User Role: {{roleName}}
+                      </h4>
+
+                      {{#each modules}}
+                      <div
+                        style="margin-bottom: 20px; background: #ffffff; border: 1px solid #ecdcd1; border-radius: 6px; overflow: hidden;">
+                        <div
+                          style="background-color: #fff4ee; padding: 10px 15px; font-size: 14px; font-weight: 700; color: #c45c3a; border-bottom: 1px solid #ecdcd1;">
+                          Module: {{moduleName}}
+                        </div>
+                        <table cellspacing='0' cellpadding='0' style='width: 100%; border-collapse: collapse;'>
+                          <thead>
+                            <tr style='background-color: #fdf7f3;'>
+                              <th
+                                style='padding: 8px 12px; text-align: left; font-size: 11px; font-weight: 700; color: #7a675d; border-bottom: 1px solid #ecdcd1; width: 40%;'>
+                                Action</th>
+                              <th
+                                style='padding: 8px 12px; text-align: center; font-size: 11px; font-weight: 700; color: #7a675d; border-bottom: 1px solid #ecdcd1; width: 30%;'>
+                                Before</th>
+                              <th
+                                style='padding: 8px 12px; text-align: center; font-size: 11px; font-weight: 700; color: #7a675d; border-bottom: 1px solid #ecdcd1; width: 30%;'>
+                                After</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {{#each permissionChanges}}
+                            <tr style='border-bottom: 1px solid #ecdcd1;'>
+                              <td style='padding: 10px 12px; font-size: 13px; color: #3d2a22; font-weight: 500;'>
+                                {{permissionType}}
+                              </td>
+                              <td style='padding: 10px 12px; text-align: center; vertical-align: middle;'>
+                                {{#if beforeAllowed}}
+                                  <span style="display: inline-block; width: 16px; height: 16px; border: 2px solid #ff9966; background-color: #ff9966; border-radius: 4px; color: #ffffff; font-size: 12px; line-height: 16px; text-align: center; font-weight: bold; font-family: Arial, sans-serif; vertical-align: middle;">&#10003;</span>
+                                {{else}}
+                                  <span style="display: inline-block; width: 16px; height: 16px; border: 2px solid #ecdcd1; background-color: #ffffff; border-radius: 4px; font-size: 12px; line-height: 16px; text-align: center; vertical-align: middle;">&nbsp;</span>
+                                {{/if}}
+                              </td>
+                              <td style='padding: 10px 12px; text-align: center; vertical-align: middle; background-color: #ffe6d8;'>
+                                {{#if afterAllowed}}
+                                  <span style="display: inline-block; width: 16px; height: 16px; border: 2px solid #ff9966; background-color: #ff9966; border-radius: 4px; color: #ffffff; font-size: 12px; line-height: 16px; text-align: center; font-weight: bold; font-family: Arial, sans-serif; vertical-align: middle;">&#10003;</span>
+                                {{else}}
+                                  <span style="display: inline-block; width: 16px; height: 16px; border: 2px solid #ecdcd1; background-color: #ffffff; border-radius: 4px; font-size: 12px; line-height: 16px; text-align: center; vertical-align: middle;">&nbsp;</span>
+                                {{/if}}
+                              </td>
+                            </tr>
+                            {{/each}}
+                          </tbody>
+                        </table>
+                      </div>
+                      {{/each}}
+                    </div>
+                    {{/each}}
+                  {{else}}
+                    <table cellspacing="0" cellpadding="0" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                      <tbody>
+                        <tr>
+                          <td style="text-align: center; padding: 40px 20px;">
+                            <div style="margin-bottom: 20px;">
+                              <span style="display: inline-block; font-size: 48px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(196, 92, 58, 0.15));">🛡️</span>
+                            </div>
+                            <h3 style="margin: 0 0 8px 0; font-size: 18px; font-weight: 700; color: #c45c3a; letter-spacing: 0.2px;">
+                              System Status: Secure
+                            </h3>
+                            <p style="margin: 0; font-size: 15px; color: #7a675d; line-height: 24px; font-weight: 500;">
+                              No role permission changes were made in the last week.
+                            </p>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  {{/if}}
+                </td>
+              </tr>
+              {{#unless isWeeklyReport}}
+              <tr>
+                <td style='
+                      font-size: 14px;
+                      color: #7a675d;
+                      line-height: 22px;
+                      padding-top: 10px;
+                    '>
+                  Please log out and log back in for these security privilege updates to take active effect on your
+                  account. If you believe this change was made in error, please contact your administrator.
+                </td>
+              </tr>
+              {{/unless}}
+              <tr>
+                <td style='padding-top: 40px;'>
+                  <table style='width: 100%; border-top: 1px solid #ecdcd1; padding-top: 20px;'>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div style='font-size: 15px; font-weight: 700; color: #c45c3a;'>
+                            Unity
+                          </div>
+                          <div style='font-size: 14px; color: #7a675d; margin-top: 4px;'>
+                            Security & Operations Support Team
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td style='
+              padding: 15px;
+              font-size: 13px;
+              color: #7a675d;
+              background: #fdf7f3;
+              text-align: center;
+              border-radius: 0px 0px 12px 12px;
+              border-top: 1px solid #ecdcd1;
+            '>
+          © Copyright Unity. All rights reserved.
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+</body>
+
+</html>

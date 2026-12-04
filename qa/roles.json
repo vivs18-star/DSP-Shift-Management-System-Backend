@@ -1,0 +1,40 @@
+[
+  {
+    "email": "guardian-qa-unitydspapi-role1@503cm.com",
+    "role": "DSP",
+    "reaches": [
+      "/dsp",
+      "/training",
+      "/time-card-adjustment",
+      "/notifications",
+      "/whats-new",
+      "/profile-settings"
+    ]
+  },
+  {
+    "email": "guardian-qa-unitydspapi-role2@503cm.com",
+    "role": "CARE_COORDINATOR",
+    "reaches": [
+      "/supervisor",
+      "/review-queue",
+      "/admin/support-tickets",
+      "/time-card-adjustment",
+      "/notifications",
+      "/whats-new",
+      "/profile-settings"
+    ]
+  },
+  {
+    "email": "guardian-qa-unitydspapi-role3@503cm.com",
+    "role": "ADMIN",
+    "reaches": [
+      "/admin",
+      "/review-queue",
+      "/time-card-adjustment",
+      "/blackout-exception",
+      "/notifications",
+      "/whats-new",
+      "/profile-settings"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.*
+*.md
+.husky
+.vscode
+.idea
+coverage
+test
+logs
+uploads
+infra

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New client matches</title>
+</head>
+<body style="margin:0;padding:0;background-color:#fdf7f3;width:100%;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color:#fdf7f3;width:100%;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #ecdcd1;border-radius:10px;">
+          <tr>
+            <td align="center" style="background-color:#ff9966;padding:20px 24px;border-radius:10px 10px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#ffffff;">
+              Unity
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:30px;font-family:Arial,Helvetica,sans-serif;color:#3d2a22;">
+              <p style="margin:0 0 16px;font-size:18px;font-weight:700;">Hello {{firstName}},</p>
+              <p style="margin:0 0 20px;font-size:16px;line-height:24px;">
+                You had {{matchCount}} {{matchLabel}} yesterday. Would you like to take on new clients?
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="padding-right:12px;">
+                    <a href="{{{yesUrl}}}" style="display:inline-block;background-color:#16a34a;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:8px;font-weight:700;">Yes</a>
+                  </td>
+                  <td>
+                    <a href="{{{noUrl}}}" style="display:inline-block;background-color:#ffffff;color:#3d2a22;text-decoration:none;padding:11px 28px;border-radius:8px;font-weight:700;border:1px solid #ecdcd1;">No</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:20px 0 0;font-size:13px;color:#7a675d;">
+                Yes turns on Accepting new clients. No stops this alert for 3 months. You will confirm your choice on the next page.
+              </p>
+              <p style="margin:12px 0 0;font-size:12px;color:#7a675d;">
+                If the buttons do not work, open this link: <a href="{{offerUrl}}" style="color:#7a675d;">{{offerUrl}}</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

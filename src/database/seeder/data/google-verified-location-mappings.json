@@ -1,0 +1,14 @@
+{
+  "cities": [
+    {
+      "stateName": "Oregon",
+      "oldName": "Saint Helens",
+      "newName": "St. Helens"
+    }
+  ],
+  "counties": [],
+  "generatedAt": "2026-10-23T00:00:00.000Z",
+  "unverifiedCities": [],
+  "unverifiedCounties": [],
+  "notes": "Saint Helens verified via Google Places/Geocoding (ZIP 97051 and address autocomplete return St. Helens). Run apply-google-location-mappings-to-db.ts to update existing DB rows."
+}

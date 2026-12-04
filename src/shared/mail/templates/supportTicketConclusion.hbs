@@ -1,0 +1,62 @@
+<html>
+  <body
+    style='margin: 0; padding: 0; font-family: Nunito, Arial, sans-serif; background: #fdf7f3;'
+  >
+    <table
+      cellspacing='0'
+      cellpadding='0'
+      role='presentation'
+      style='border: 0; width: 100%; max-width: 640px; margin: 32px auto; background: white; border: 1px solid #ecdcd1; border-radius: 10px;'
+    >
+      <thead style='background-color: #ff9966;'>
+        <tr>
+          <th style='border-radius: 10px 10px 0 0;'>
+            <div style='color: white; font-size: 20px; padding: 20px 24px;'>
+              Unity
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style='padding: 30px;'>
+            <h3 style='margin: 0 0 16px; font-size: 20px; color: #3d2a22;'>
+              Hello {{requesterName}},
+            </h3>
+            <p style='font-size: 16px; color: #7a675d; line-height: 25px;'>
+              Your technical support ticket
+              <strong>{{ticketNumber}}</strong>
+              has been marked as
+              <strong>{{statusLabel}}</strong>.
+            </p>
+            <div
+              style='margin: 20px 0; padding: 18px; background: #fff4ee; border-left: 4px solid #ff9966; border-radius: 6px;'
+            >
+              <p style='margin: 0 0 8px; font-size: 14px; color: #7a675d;'>
+                {{ticketSubject}}
+              </p>
+              <p
+                style='margin: 0; font-size: 16px; color: #3d2a22; line-height: 24px; white-space: pre-line;'
+              >
+                <strong>Conclusion:</strong>
+                {{conclusion}}
+              </p>
+            </div>
+            <p style='font-size: 16px; color: #7a675d; line-height: 22px;'>
+              Technical Support Team
+            </p>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td
+            style='padding: 10px; font-size: 14px; color: #7a675d; background: #fdf7f3; text-align: center; border-radius: 0 0 10px 10px;'
+          >
+            © Copyright Unity. All rights reserved.
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </body>
+</html>
